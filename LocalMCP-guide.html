@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LocalMCP 설치 및 ChatGPT 연결 가이드</title>
+<style>
+:root{--navy:#11233c;--blue:#2367bc;--sky:#eaf3ff;--teal:#12856a;--muted:#637184;--stroke:#e2e8f0;--surface:#f7f9fc;--shadow:0 9px 28px rgba(15,35,66,.05)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f6fa;color:#1a2a3e;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.78;word-break:keep-all}
+a{color:#125eb6;text-underline-offset:3px}a:hover{color:#0d4b94}
+.wrapper{max-width:1130px;margin:0 auto;padding:0 32px}
+.hero{background:linear-gradient(121deg,#11253f 0%,#193b62 68%,#27517b 100%);color:white;padding:58px 0 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.09em;color:#bbd6fa;text-transform:uppercase}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#5dd5bc}
+.hero h1{font-size:clamp(31px,4.5vw,46px);font-weight:800;letter-spacing:-1.8px;margin:14px 0 13px;line-height:1.27}
+.hero p{color:#d8e6f4;max-width:780px;font-size:16px;margin:0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.meta span{font-size:12px;color:#e8f0fc;border:1px solid #54718f;border-radius:100px;padding:5px 13px}
+.actions{display:flex;gap:10px;margin:22px 0 0;flex-wrap:wrap}
+.actions button{border:none;border-radius:9px;font-size:13px;padding:10px 14px;cursor:pointer;font-weight:750;color:#173758;background:#fff}
+.actions button.secondary{color:#e8f2ff;background:#ffffff1b;border:1px solid #ffffff54}
+.content{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;padding-top:36px;padding-bottom:70px}
+nav{position:sticky;top:22px;background:#fff;border:1px solid var(--stroke);border-radius:14px;padding:19px 16px;box-shadow:var(--shadow)}
+nav .nav-title{font-size:12px;font-weight:800;color:#8190a3;letter-spacing:.07em;margin:0 10px 11px}
+nav a{display:block;padding:9px 11px;color:#45566e;text-decoration:none;font-size:13px;font-weight:650;border-radius:8px}
+nav a:hover{color:#1359a4;background:#edf4fd}
+article{min-width:0}
+.panel,.section{background:white;border:1px solid var(--stroke);border-radius:16px;box-shadow:var(--shadow)}
+.panel{padding:22px 26px;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 9px;letter-spacing:-.5px}
+.lead{font-size:15px;color:#43546b;margin:0}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.summary .part{border:1px solid #dce8f5;background:#f5f9ff;border-radius:11px;padding:14px}
+.summary strong{display:block;color:#225c98;font-size:14px;margin-bottom:2px}
+.summary span{font-size:12px;color:#596a80;line-height:1.5;display:block}
+.section{padding:29px 29px 31px;margin-bottom:18px;scroll-margin-top:20px}
+.section .kicker{color:#497bad;font-weight:800;font-size:12px;letter-spacing:.07em}
+h2.step{display:flex;align-items:center;gap:12px;font-size:23px;letter-spacing:-.8px;line-height:1.3;margin:8px 0 19px;color:#132a43}
+h2.step .num{width:35px;height:35px;display:inline-grid;place-items:center;background:#e8f2ff;color:#1662b8;border-radius:10px;flex:0 0 auto;font-size:18px}
+h3{font-size:16px;letter-spacing:-.3px;margin:24px 0 8px;color:#18314e}
+p{margin:8px 0 15px}ol{margin:10px 0 12px;padding-left:23px}li{padding-left:3px;margin:7px 0}li::marker{color:#236cb2;font-weight:800}
+.link{display:flex;align-items:flex-start;gap:12px;background:#f1f7ff;border:1px solid #d6e6f8;border-radius:10px;padding:14px 16px;margin:16px 0}
+.link .symbol{font-size:20px;line-height:1.4;flex:none}
+.link a{font-weight:800;overflow-wrap:anywhere}
+.link small{display:block;color:#5a6c81;font-size:12px;margin-top:2px}
+.note{background:#f7f9fc;border-left:3px solid #7193b8;padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;color:#405268;margin:18px 0 3px}
+.note.warning{background:#fff9ed;border-left-color:#d49a35;color:#6b4b20}
+.note.good{background:#f0faf6;border-left-color:#1a9f7b;color:#235846}
+code{background:#edf2f9;padding:2px 5px;border-radius:4px;font-size:.91em;color:#244d80;word-break:break-all}strong{font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:17px 0}th{background:#f3f6fa;text-align:left;color:#41556c;font-weight:800}th,td{border:1px solid #e3e8ef;padding:11px 13px;vertical-align:top}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 5px}.tag{font-size:12px;border:1px solid #dbe5ef;background:#f8fafc;color:#476078;padding:3px 10px;border-radius:50px}
+.checklist{list-style:none;padding:0;margin:17px 0 0}.checklist li{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid #edf1f5;margin:0}.checklist li:last-child{border:0}.checklist input{margin-top:7px;accent-color:#246ab4;width:16px;height:16px;flex:none}.checklist label{flex:1;cursor:pointer}
+.diagram{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:20px 0 8px}.diagram span{background:#f5f9ff;border:1px solid #d3e4f5;padding:11px 12px;font-size:12px;font-weight:800;border-radius:9px}.diagram b{color:#7a97b6;font-size:19px}
+.sources{font-size:12px;color:#586b81}.sources a{word-break:break-all}
+.footer{padding-top:14px;font-size:12px;color:#8794a5;text-align:center}
+@media(max-width:800px){.wrapper{padding-left:18px;padding-right:18px}.content{display:block;padding-top:20px}nav{position:static;margin-bottom:18px;display:flex;overflow-x:auto;align-items:center;gap:5px;padding:12px}nav .nav-title{display:none}nav a{white-space:nowrap}.section{padding:22px 19px}.panel{padding:22px 19px}.summary{grid-template-columns:1fr}.hero{padding:42px 0 35px}.diagram{gap:6px}}
+@media print{ @page{size:A4;margin:14mm 13mm} body{background:white;color:#111;font-size:11pt}nav,.actions{display:none!important}.hero{background:#183956!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:30px 0 27px}.wrapper{max-width:100%;padding:0}.content{display:block;padding:12px 0 0}.panel,.section{box-shadow:none;border:0;border-bottom:1px solid #ddd;border-radius:0;margin:0;padding:17px 0;break-inside:avoid}.section{break-inside:auto}.section h2,.link{break-inside:avoid}.section h2{break-after:avoid}p,li{orphans:3;widows:3}.summary{grid-template-columns:repeat(3,1fr)}a{color:#103d68;text-decoration:none}h2.step{font-size:18pt}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrapper">
+<div class="eyebrow"><span class="dot"></span> WINDOWS · SECURE MCP TUNNEL</div>
+<h1>LocalMCP 설치 및<br>ChatGPT 연결 가이드</h1>
+<p>Windows 작업 PC에 LocalMCP를 설치하고, OpenAI Tunnel을 통해 ChatGPT에서 등록한 프로젝트를 읽는 방법을 안내합니다.</p>
+<div class="meta"><span>확인 기준 · 2026.12.06</span><span>대상 · Windows 작업 PC</span></div>
+<div class="actions"><button onclick="window.print()">인쇄 / PDF로 저장</button><button class="secondary" onclick="document.getElementById('step-0').scrollIntoView({behavior:'smooth'})">설치 시작하기 ↓</button></div>
+</div></header>
+<div class="wrapper content">
+<nav aria-label="목차"><div class="nav-title">CONTENTS</div>
+<a href="#step-0">0 · 설치 프로그램</a><a href="#step-1">1 · Tunnel ID</a><a href="#step-2">2 · Runtime Key</a><a href="#step-3">3 · LocalMCP 설정</a><a href="#step-4">4 · ChatGPT 등록</a><a href="#step-5">5 · 연결 검증</a><a href="#troubleshoot">문제 해결</a><a href="#sources">공식 참고자료</a>
+</nav>
+<article>
+
+<section class="section" id="step-0">
+<div class="kicker">INSTALLATION</div><h2 class="step"><span class="num">0</span> 신규 PC에 LocalMCP 설치</h2>
+<ol><li><a href="https://github.com/crecon31/LocalMCP-releases/releases/latest">LocalMCP 최신 릴리스</a>의 <strong>Assets</strong>에서 Windows용 <code>LocalMCP-Setup-&lt;버전&gt;.exe</code>를 내려받습니다. 이 가이드는 공개 릴리스 <strong>v0.3.7</strong> 기준으로 확인했습니다.</li><li>설치 프로그램을 실행하고 안내에 따라 설치합니다. 설치 프로그램에서 .NET Framework 4.8이 필요하다고 안내하면 Windows 업데이트로 설치한 뒤 다시 실행합니다.</li><li>작업 표시줄 알림 영역의 LocalMCP 아이콘에서 관리 창을 엽니다.</li></ol>
+<div class="note">이미 설치했다면 관리 창이나 트레이 메뉴에서 설치 버전과 업데이트 상태를 확인하고, 새 버전이 표시되면 트레이 메뉴에서 업데이트할 수 있습니다.</div>
+</section>
+<section class="section" id="step-1">
+<div class="kicker">OPENAI PLATFORM</div><h2 class="step"><span class="num">1</span> 신규 Tunnel ID 발급</h2>
+<div class="link"><span class="symbol">↗</span><div><a href="https://platform.openai.com/settings/organization/tunnels" target="_blank" rel="noopener noreferrer">OpenAI Platform · Tunnel 관리 페이지 열기</a><small>platform.openai.com/settings/organization/tunnels</small></div></div>
+<ol><li>지금 PC에서 위 링크에 접속하고, 사용할 OpenAI 계정으로 로그인합니다.</li><li>사용할 Platform 조직을 확인하고 <strong>Create tunnel</strong>을 선택합니다.</li><li>새 작업 PC를 구분할 수 있는 이름을 입력합니다.</li><li>신규 Tunnel을 사용할 <strong>ChatGPT Workspace와 Platform 조직</strong>을 올바르게 연결(association)합니다.</li><li>생성된 <code>tunnel_...</code> 형식의 <strong>Tunnel ID</strong>를 보관합니다.</li></ol>
+<div class="note"><strong>권한 확인:</strong> Tunnel 생성·수정 권한은 <code>Tunnels Read + Manage</code>입니다. 권한이 없으면 조직 관리자에게 요청해야 합니다. UI의 세부 버튼 명칭이나 위치는 변경될 수 있습니다.</div>
+</section>
+<section class="section" id="step-2">
+<div class="kicker">OPENAI PLATFORM</div><h2 class="step"><span class="num">2</span> Runtime API Key 발급</h2>
+<div class="link"><span class="symbol">↗</span><div><a href="https://platform.openai.com/settings/organization/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Platform · API Keys 열기</a><small>platform.openai.com/settings/organization/api-keys</small></div></div>
+<ol><li>동일한 Platform 조직에서 API Keys 페이지를 엽니다.</li><li><strong>Create new secret key</strong>를 선택하고 키 이름을 지정합니다.</li><li>가능하면 <strong>Restricted</strong> 권한으로 생성하고, Tunnel 실행에 필요한 <code>Tunnels Read + Use</code>를 부여합니다.</li><li>발급 직후 표시되는 Key를 안전한 비밀번호 관리자에 저장합니다.</li></ol>
+<table><thead><tr><th>구분</th><th>필요한 권한</th><th>용도</th></tr></thead><tbody><tr><td>관리자 / Tunnel 생성자</td><td><code>Read + Manage</code></td><td>생성·설정 변경</td></tr><tr><td>LocalMCP Runtime Key</td><td><code>Read + Use</code></td><td>tunnel-client 연결·작업 전달</td></tr></tbody></table>
+<div class="note warning"><strong>런타임 키</strong>는 Windows의 LocalMCP 설정에 직접 입력하세요. 발급한 키는 암호화된 비밀번호 관리자에 보관하세요.</div>
+<h3>서로 떨어진 PC에 Key 전달하기</h3>
+<p>지금 PC에서 발급해도 됩니다. 신규 PC에 원격으로 접속해 해당 PC의 LocalMCP 설정창에 키를 직접 입력하거나, 두 PC에서 이용 가능한 암호화된 비밀번호 관리자를 사용하세요. 한 번 저장한 뒤에는 매번 다시 입력하지 않아도 됩니다.</p>
+</section>
+<section class="section" id="step-3">
+<div class="kicker">NEW WORK PC · WINDOWS</div><h2 class="step"><span class="num">3</span> LocalMCP 설정 및 연결</h2>
+<p>이 단계는 실제로 LocalMCP가 설치된 <strong>신규 작업 PC</strong>에서 진행합니다.</p>
+<ol><li>LocalMCP를 실행한 뒤 <strong>설정</strong> 탭을 엽니다.</li><li><strong>연결 ID</strong> 입력란에 1단계의 <code>tunnel_...</code> 값을 입력합니다.</li><li><strong>키 변경</strong> 버튼으로 2단계의 Runtime API Key를 입력해 저장합니다.</li><li>원하는 경우 <strong>Windows 로그인 시 실행</strong>과 <strong>실행 시 자동 연결</strong>을 켭니다. (선택)</li><li><strong>프로젝트</strong> 탭에서 ChatGPT에 읽기 권한을 줄 폴더를 등록합니다.</li><li><strong>연결</strong> 버튼을 눌러 상태가 초록색 <strong>연결됨</strong>으로 표시되는지 확인합니다.</li></ol>
+
+<h3>LocalMCP 관리 창에서 확인할 항목</h3>
+<table><thead><tr><th>화면 항목</th><th>의미 / 확인 방법</th></tr></thead><tbody>
+<tr><td><strong>연결됨</strong> (초록색)</td><td>LocalMCP가 Tunnel에 연결된 상태</td></tr>
+<tr><td><strong>등록 · 연결에 반영</strong></td><td>등록한 폴더 수와 현재 연결에 반영된 폴더 수</td></tr>
+<tr><td><strong>연결 ID</strong></td><td>발급한 신규 Tunnel ID 입력</td></tr>
+<tr><td><strong>런타임 키 · 저장됨</strong></td><td>키가 이 Windows 사용자 계정에 저장된 상태</td></tr>
+<tr><td><strong>키 변경</strong></td><td>Runtime API Key를 입력하거나 교체</td></tr>
+<tr><td><strong>Windows 로그인 시 실행</strong></td><td>로그인 후 LocalMCP 자동 실행 (선택)</td></tr>
+<tr><td><strong>실행 시 자동 연결</strong></td><td>LocalMCP 실행 후 자동으로 Tunnel 연결 (선택)</td></tr>
+</tbody></table>
+<div class="note good">트레이에서 <strong>연결됨</strong>을 확인한 뒤, ChatGPT에서 이 Tunnel을 등록하고 실제 프로젝트를 조회합니다.</div>
+</section>
+<section class="section" id="step-4">
+<div class="kicker">CHATGPT · PLUGINS</div><h2 class="step"><span class="num">4</span> ChatGPT에 신규 MCP 등록</h2>
+<div class="link"><span class="symbol">↗</span><div><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT 열기</a><small>ChatGPT 로그인 후 Plugins에서 직접 등록합니다.</small></div></div>
+<ol><li>ChatGPT에서 <strong>Plugins</strong> 화면을 엽니다.</li><li><strong>+</strong> 버튼을 누르고 <strong>Add custom MCP server</strong>를 선택합니다.</li><li>등록할 MCP의 이름을 지정합니다.</li><li><strong>Connection → Tunnel</strong>을 선택하고, 1단계에서 발급한 Tunnel을 목록에서 선택하거나 <code>tunnel_...</code>을 입력합니다.</li><li>서버 인증 설정이 표시되면 안내된 인증 유형에 맞게 설정합니다. 이는 2단계의 <em>tunnel-client 실행용 키</em>와 별도일 수 있습니다.</li><li>위험 안내를 읽고 <strong>I understand and want to continue</strong>에 동의한 뒤 <strong>Create as a plugin</strong>을 선택합니다.</li><li>등록된 MCP의 도구 목록을 확인합니다.</li></ol>
+<div class="note">ChatGPT 웹의 Business 및 Enterprise/Edu 워크스페이스에서 이 절차를 사용할 수 있습니다. Business에서는 관리자 또는 소유자가 연결을 만들 수 있습니다. Enterprise/Edu에서는 관리자가 지정한 구성원도 연결을 만들고 테스트할 수 있습니다. 메뉴가 보이지 않으면 워크스페이스에 커스텀 MCP 플러그인 생성 권한이 있는지 확인하세요.</div>
+</section>
+<section class="section" id="step-5">
+<div class="kicker">END-TO-END CHECK</div><h2 class="step"><span class="num">5</span> 실제 연결 검증</h2>
+<p>ChatGPT에서 방금 등록한 MCP를 선택하고 두 가지 읽기 도구를 실행합니다.</p>
+<ol><li><code>list_projects</code>로 신규 PC의 프로젝트 목록을 가져옵니다.</li><li>목록에서 나온 <code>project_id</code> 하나를 사용해 <code>get_project_snapshot</code>을 실행합니다.</li><li>브랜치·커밋·파일 구조 등 프로젝트 정보가 정상 조회되면 완료입니다.</li></ol>
+<div class="note good">LocalMCP가 <strong>연결됨</strong>을 표시하고 ChatGPT에서 두 도구가 모두 응답하면 연결 검증을 완료한 것입니다.</div>
+<h3>설치 검증 체크리스트</h3>
+<ul class="checklist"><li><input type="checkbox" id="c1"><label for="c1">승인된 설치 파일로 신규 작업 PC에 LocalMCP 설치</label></li><li><input type="checkbox" id="c2"><label for="c2">신규 Tunnel ID 발급 및 조직/Workspace 연결 확인</label></li><li><input type="checkbox" id="c3"><label for="c3">Runtime API Key 발급 및 안전하게 저장</label></li><li><input type="checkbox" id="c4"><label for="c4">신규 PC LocalMCP 설정에 ID / Key 입력, 프로젝트 등록</label></li><li><input type="checkbox" id="c5"><label for="c5">LocalMCP 상태 ‘연결됨’ 확인</label></li><li><input type="checkbox" id="c6"><label for="c6">ChatGPT Plugins에 신규 MCP 등록</label></li><li><input type="checkbox" id="c7"><label for="c7">프로젝트 목록 및 스냅샷 실제 읽기 성공</label></li></ul>
+</section>
+<section class="section" id="troubleshoot">
+<div class="kicker">TROUBLESHOOTING</div><h2 class="step"><span class="num">!</span> 연결이 안 될 때</h2>
+<table><thead><tr><th>증상</th><th>먼저 확인할 항목</th></tr></thead><tbody>
+<tr><td>ChatGPT Tunnel 목록에 없음</td><td>ChatGPT Workspace 연결 및 <code>Tunnels Read + Use</code> 권한 확인</td></tr>
+<tr><td>LocalMCP 연결 실패</td><td>Tunnel ID·Runtime Key가 같은 조직에서 발급되었는지, 대상 PC에서 외부 HTTPS(443) 통신이 가능한지 확인</td></tr>
+<tr><td>트레이 초록색인데 ChatGPT 호출 실패</td><td>ChatGPT에 같은 Tunnel을 등록했는지 확인 후 MCP 도구 새로고침 및 <code>list_projects</code> 재시도</td></tr>
+<tr><td>프로젝트가 보이지 않음</td><td>신규 PC LocalMCP의 <strong>프로젝트</strong> 탭에 폴더가 등록·반영되었는지 확인</td></tr>
+<tr><td>오래된 도구 목록이 보임</td><td>ChatGPT에서 해당 MCP의 도구 목록을 새로고침하고 새 도구가 있는지 다시 조회</td></tr>
+<tr><td>접속 후 곧 끊어짐</td><td>신규 PC가 켜져 있고 LocalMCP가 실행 중인지, 네트워크/프록시/보안SW 차단 여부 확인</td></tr>
+</tbody></table>
+</section>
+<section class="section" id="sources">
+<div class="kicker">REFERENCES</div><h2 class="step"><span class="num">↗</span> 공식 참고자료</h2>
+<div class="sources">
+<p>Tunnel 권한과 ChatGPT 등록 방법은 아래 OpenAI 문서에서 확인할 수 있습니다.</p>
+<ol><li><a href="https://developers.openai.com/api/docs/guides/secure-mcp-tunnels" target="_blank" rel="noopener noreferrer">OpenAI 개발자 문서 — Secure MCP Tunnel</a></li><li><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI 도움말 — Connecting custom MCP servers in ChatGPT</a></li><li><a href="https://platform.openai.com/settings/organization/tunnels" target="_blank" rel="noopener noreferrer">OpenAI Platform — Tunnel 설정</a></li><li><a href="https://platform.openai.com/settings/organization/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Platform — API Keys</a></li></ol>
+
+</div></section>
+<div class="footer">LocalMCP · 설치 및 ChatGPT 연결 가이드 · 2026.12.06</div>
+</article></div>
+
+</body></html>
